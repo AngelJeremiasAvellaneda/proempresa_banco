@@ -12,10 +12,11 @@ ehthumbs.db
 Thumbs.db
 desktop.ini
 
+# ---- Kiro AI (configuración local del agente, specs privadas) ----
+.kiro/
+
 # ---- Editor / IDE ----
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
+.vscode/
 .idea/
 *.suo
 *.ntvs*

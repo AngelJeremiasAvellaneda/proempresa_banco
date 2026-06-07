@@ -45,7 +45,10 @@ playwright-report/
 # ---- TypeScript (si se migra en el futuro) ----
 *.tsbuildinfo
 
-# ---- Editor ----
+# ---- Kiro AI ----
+.kiro/
+
+# ---- Editor / IDE ----
 .DS_Store
 Thumbs.db
 .idea/
@@ -53,8 +56,6 @@ Thumbs.db
 *.swp
 *.swo
 .vscode/
-# excepto configuración compartida:
-!.vscode/extensions.json
 
 # ---- Sistema Operativo ----
 .DS_Store?

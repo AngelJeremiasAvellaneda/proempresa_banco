@@ -55,7 +55,10 @@ uploads/
 *.crt
 *.cert
 
-# ---- Editor ----
+# ---- Kiro AI ----
+.kiro/
+
+# ---- Editor / IDE ----
 .DS_Store
 Thumbs.db
 .idea/
@@ -63,8 +66,6 @@ Thumbs.db
 *.swp
 *.swo
 .vscode/
-# excepto configuración compartida del proyecto:
-!.vscode/extensions.json
 
 # ---- Sistema Operativo ----
 .DS_Store?
