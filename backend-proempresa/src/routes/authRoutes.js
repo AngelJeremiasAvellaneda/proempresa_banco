@@ -33,7 +33,7 @@ const { validateRequest } = require('../validators/validateRequest');
 router.post('/register',
   authLimiter,
   [
-    body('email').isEmail().normalizeEmail(),
+    body('email').isEmail().normalizeEmail({ gmail_remove_dots: false }),
     body('password').isLength({ min: 8 }).withMessage('La contrasena debe tener al menos 8 caracteres.'),
     body('nombre_completo').notEmpty().trim(),
     body('dni').matches(/^\d{8}$/).withMessage('DNI debe tener 8 digitos numericos.'),
@@ -54,7 +54,7 @@ router.post('/register',
 router.post('/login',
   authLimiter,
   [
-    body('email').isEmail().normalizeEmail(),
+    body('email').isEmail().normalizeEmail({ gmail_remove_dots: false }),
     body('password').notEmpty(),
     validateRequest,
   ],

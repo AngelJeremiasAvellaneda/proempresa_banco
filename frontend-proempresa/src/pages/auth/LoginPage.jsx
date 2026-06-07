@@ -26,6 +26,7 @@ const LoginPage = () => {
   const {
     control,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm({ defaultValues: { email: '', password: '' } });
 
@@ -47,11 +48,24 @@ const LoginPage = () => {
   };
 
   const DEMO_ACCOUNTS = [
-    { label: 'Cliente', email: 'pedro.garcia@gmail.com', role: 'CLIENTE' },
-    { label: 'Asesor', email: 'asesor@proempresa.com.pe', role: 'ASESOR' },
-    { label: 'Admin', email: 'admin@proempresa.com.pe', role: 'ADMIN' },
-    { label: 'Gerencia', email: 'gerencia@proempresa.com.pe', role: 'GERENCIA' },
+    { label: 'Cliente', email: 'pedro.garcia@gmail.com' },
+    { label: 'Asesor', email: 'asesor@proempresa.com.pe' },
+    { label: 'Admin', email: 'admin@proempresa.com.pe' },
+    { label: 'Jefe Regional', email: 'jefe@proempresa.com.pe' },
+    { label: 'Riesgos', email: 'riesgos@proempresa.com.pe' },
+    { label: 'Comité', email: 'comite@proempresa.com.pe' },
+    { label: 'Gerencia', email: 'gerencia@proempresa.com.pe' },
+    { label: 'Cobranza', email: 'cobranza@proempresa.com.pe' },
   ];
+
+  const fillDemo = (email) => {
+    setValue('email', email, { shouldValidate: true, shouldDirty: true, shouldTouch: true });
+    setValue('password', 'Proempresa2024!', { shouldValidate: true, shouldDirty: true, shouldTouch: true });
+  };
+
+  const loginDemo = (email) => {
+    dispatch(login({ email, password: 'Proempresa2024!' }));
+  };
 
   return (
     <Box
@@ -230,7 +244,7 @@ const LoginPage = () => {
             {/* Demo accounts */}
             <Box sx={{ mt: 3, p: 2, bgcolor: 'grey.50', borderRadius: 2 }}>
               <Typography variant="caption" color="text.secondary" fontWeight={600} display="block" sx={{ mb: 1 }}>
-                🔐 Cuentas demo (password: Proempresa2024!)
+                🔐 Click para autocompletar (password: Proempresa2024!)
               </Typography>
               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
                 {DEMO_ACCOUNTS.map((acc) => (
@@ -239,12 +253,9 @@ const LoginPage = () => {
                     size="small"
                     variant="outlined"
                     sx={{ fontSize: '0.65rem', py: 0.3, px: 1 }}
-                    onClick={() => {
-                      // Auto-fill form using react-hook-form setValue would need ref
-                      // For simplicity, show in tooltip
-                    }}
+                    onClick={() => fillDemo(acc.email)}
                   >
-                    {acc.label}: {acc.email}
+                    {acc.label}
                   </Button>
                 ))}
               </Box>

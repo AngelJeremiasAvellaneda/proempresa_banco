@@ -4,6 +4,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { loadUserFromStorage, selectIsAuthenticated, selectUserRoles } from '../store/slices/authSlice';
 import { CircularProgress, Box } from '@mui/material';
 
+// Landing
+import LandingPage from '../pages/landing/LandingPage';
+
 // Layouts
 import MainLayout from '../components/layout/MainLayout';
 import CoreLayout from '../components/layout/CoreLayout';
@@ -71,9 +74,9 @@ const AppRouter = () => {
     <BrowserRouter>
       <Routes>
         {/* Public */}
+        <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
         {/* Home Banking - CLIENT */}
         <Route
@@ -119,7 +122,7 @@ const AppRouter = () => {
         </Route>
 
         {/* Catch all */}
-        <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
